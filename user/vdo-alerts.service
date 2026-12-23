@@ -1,0 +1,9 @@
+[Unit]
+Description=Show desktop notifications for high VDO physical usage
+PartOf=graphical-session.target
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/python3 -I /usr/local/libexec/vdo-alerts.py
+TimeoutStartSec=30s
+NoNewPrivileges=yes

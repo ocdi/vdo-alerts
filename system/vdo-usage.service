@@ -1,0 +1,15 @@
+[Unit]
+Description=Read physical VDO pool usage for desktop alerts
+
+[Service]
+Type=oneshot
+Environment=LC_ALL=C
+RuntimeDirectory=vdo-usage
+RuntimeDirectoryPreserve=yes
+ExecStart=/bin/sh -ec "/usr/bin/vdostats > /run/vdo-usage/next"
+ExecStartPost=/usr/bin/mv -f /run/vdo-usage/next /run/vdo-usage/current
+TimeoutStartSec=25
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+NoNewPrivileges=yes

@@ -1,0 +1,13 @@
+[Unit]
+Description=Check VDO usage during a desktop session
+PartOf=graphical-session.target
+ConditionUser=!@system
+ConditionEnvironment=!XDG_SESSION_CLASS=greeter
+
+[Timer]
+OnActiveSec=10s
+OnUnitActiveSec=60s
+AccuracySec=1s
+
+[Install]
+WantedBy=graphical-session.target
